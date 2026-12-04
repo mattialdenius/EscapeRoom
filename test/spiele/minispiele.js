@@ -1,7 +1,7 @@
 /* =====================================================================
    MINISPIELE für den Grammar Escape Room (Belohnung nach dem Zusatzraum)
    ---------------------------------------------------------------------
-   Version:  minispiele 0.11 (passt zu App-Version 0.9.14 bis 1.2.7)
+   Version:  minispiele 0.12 (passt zu App-Version 0.9.14 bis 1.2.8)
    Inhalt:   fuettern (Fütterungszeit), taschenlampe (Taschenlampen-Suche),
              seeloewe (Robben-Jonglage), obstkorb (Obstkorb), schaukel (Affen-Schaukel),
              nachtflug (Pollys Nachtflug), rutsche (Pinguin-Rutsche) – beide mit dem
@@ -16,6 +16,7 @@
    Bedienung: ein Finger (Ziehen oder Tippen), Maus, Tastatur (Pfeile, Enter).
 
    Änderungsliste:
+     0.12 (04.12.2026) Spielfläche nie höher als der Bildschirm (Querformat am Handy, nach Zoom).
      0.11 (24.11.2026) Neues Spiel laser (Laser umlenken): Spiegel drehen, bis der Strahl das Ziel trifft;
                        Rätsel zufällig und immer lösbar; Alarmsensoren (ab Klasse 8) kosten ein Herz.
      0.10 (21.11.2026) Fairer: Code knacken hat nur noch 4 Versuche (vorher 6), die Zahl steht schon
@@ -58,7 +59,8 @@ if(!document.getElementById("minispielStil")){
   const st = el("style"); st.id = "minispielStil";
   st.textContent = `
   .ms-buehne{position:relative;overflow:hidden;border:4px solid #000;border-radius:16px;background:#13285e;color:#fff;
-    height:min(60vh,480px);min-height:340px;touch-action:none;user-select:none;-webkit-user-select:none}
+    height:min(60vh,480px);min-height:min(340px,calc(100vh - 1.5rem));max-height:calc(100vh - 1.5rem);
+    max-height:calc(100svh - 1.5rem);min-height:min(340px,calc(100svh - 1.5rem));touch-action:none;user-select:none;-webkit-user-select:none}
   .ms-buehne:focus-visible{outline:4px solid #000;box-shadow:0 0 0 8px #ffd23f}
   /* Fütterungszeit */
   .ms-fu{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;padding:3.4rem .8rem .8rem;box-sizing:border-box;gap:.5rem}
