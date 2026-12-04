@@ -2,7 +2,7 @@
 <!--
   =====================================================================
   GRAMMATIK-ESCAPE-ROOM ENGLISCH  ·  Realschule BW, Klassen 5–10
-  Version 1.2.7
+  Version 1.2.8
   ---------------------------------------------------------------------
   AUFBAU (ab v0.5)
     index.html            → Technik und Aussehen (hier nichts ändern)
@@ -11,6 +11,11 @@
     daten/klasse-vorlage.js → leere Vorlage mit Erklärungen für neue Klassen
   ---------------------------------------------------------------------
   ÄNDERUNGSLISTE
+  v1.2.8 (04.12.2026)  – live geschaltet am 04.12.2026
+    - Inhalt wie 1.2.8-a: Zoom und Minispiel-Bedienung.
+  v1.2.8-a (04.12.2026)  – live geschaltet am 04.12.2026 (als 1.2.8): Zoom und Minispiel-Bedienung
+    - Kein Doppeltipp-Zoom mehr auf der ganzen Seite; Zwei-Finger-Zoom nur im Minispiel gesperrt (in Aufgaben weiter erlaubt).
+    - Minispiel-Spielfeld nie höher als der Bildschirm; am Spielende wird es ausgeblendet, „Weiter“ ist ohne Scrollen erreichbar.
   v1.2.7 (24.11.2026)  – live geschaltet am 24.11.2026
     - Inhalt wie 1.2.7-a: neues Minispiel „Laser umlenken“ (Klasse 7–10).
   v1.2.7-a (24.11.2026)  – live geschaltet am 24.11.2026 (als 1.2.7): neues Minispiel „Laser umlenken“ (Klasse 7–10)
@@ -331,7 +336,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grammatik-Escape-Room Englisch – v1.2.7</title>
+<title>Grammatik-Escape-Room Englisch – v1.2.8</title>
 <link rel="icon" type="image/png" sizes="32x32" href="bild/logo-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="bild/logo-64.png">
 <link rel="apple-touch-icon" href="bild/logo-180.png">
@@ -363,6 +368,8 @@
   main{max-width:880px;margin:0 auto;padding:1rem 1rem 1.5rem}
   h1,h2,h3{margin:.2em 0 .4em;line-height:1.2}
   button,input{font:inherit}
+  /* ab v1.2.8: kein Doppeltipp-Zoom auf der ganzen Seite (Zwei-Finger-Zoom bleibt in den Aufgaben erlaubt) */
+  html,body{touch-action:manipulation}
   button,.anzeige,.chip{touch-action:manipulation}
   .screen{display:none}
   .ms-feld{position:relative}
@@ -759,7 +766,7 @@
     <div class="knopfreihe"><button class="gruen" data-aktion="nochmal" data-ui="neuerVersuch">Neuer Versuch</button><button class="zweit" data-aktion="start" data-ui="zumStart">Zum Startmenü</button></div>
   </section>
 </main>
-<footer><img class="logo-fuss" src="bild/logo-32.png" alt="" width="18" height="18"> Grammar Escape Room <span data-ui="fach">Englisch</span> · <span data-ui="von">von</span> M. Aldenius · <b>Version 1.2.7</b> · <span data-ui="datenschutz">Es werden keine Daten gespeichert oder übertragen.</span></footer>
+<footer><img class="logo-fuss" src="bild/logo-32.png" alt="" width="18" height="18"> Grammar Escape Room <span data-ui="fach">Englisch</span> · <span data-ui="von">von</span> M. Aldenius · <b>Version 1.2.8</b> · <span data-ui="datenschutz">Es werden keine Daten gespeichert oder übertragen.</span></footer>
 <canvas id="konfetti" aria-hidden="true"></canvas>
 <!-- Sicherheitsabfrage „Mission beenden“ -->
 <div id="dialog" class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitel" hidden>
@@ -785,7 +792,7 @@ window.zeigeFehler = function(titel, zeilen){
   zeilen.forEach(z => { const li = document.createElement("li"); li.textContent = z; li.style.marginBottom = ".5rem"; ul.appendChild(li); });
   k.append(h, ul); d.appendChild(k); document.body.appendChild(d);
 };
-const APP_VERSION = "1.2.7";   // bei jeder neuen Version mit ändern (auch unten bei daten/allgemein.js?v=…, im <title> und in der Fußzeile)
+const APP_VERSION = "1.2.8";   // bei jeder neuen Version mit ändern (auch unten bei daten/allgemein.js?v=…, im <title> und in der Fußzeile)
 window.addEventListener("error", function(e){
   if(e.message === "Script error." && !e.filename) return;   // ohne Details (am PC ohne Internet): das Laden meldet den Fehler selbst genauer
   const datei = String(e.filename || "").match(/daten\/[^?#]+/);
@@ -799,7 +806,7 @@ window.addEventListener("error", function(e){
 </script>
 
 <!-- Einstellungen und Klassenliste (das „?v=…“ bei jeder neuen Version anpassen) -->
-<script src="daten/allgemein.js?v=1.2.7"></script>
+<script src="daten/allgemein.js?v=1.2.8"></script>
 
 <script>
 /* #####################################################################
@@ -3816,7 +3823,11 @@ function minispielEnde(erfolg){
              : ms.grund === "versuche" ? "🔒 " + ui("gesperrt") + ui("naechstesMal")
              : ms.grund === "herzen" ? "💔 " + (D.gameOver && D.gameOver.length ? wuerfle(D.gameOver) : ui("gameOver")) + ui("naechstesMal")
              : ui("zeitUm", { p: ms.punkte, z: ms.ziel }) + (ms.punkte >= ms.ziel - 2 ? ui("knapp") : ".") + ui("naechstesMal");
-  $("msErgebnisText").textContent = text; $("msErgebnis").hidden = false; $("btnMsWeiter").focus();
+  // ab v1.2.8: Spielfeld ausblenden, damit „Weiter“ direkt unter der Anleitung steht (kein Scrollen nötig, auch nicht nach Zoom)
+  $("msFeld").hidden = true;
+  $("msErgebnisText").textContent = text; $("msErgebnis").hidden = false;
+  try { $("minispiel").scrollIntoView({ block: "start" }); } catch(e){}
+  $("btnMsWeiter").focus({ preventScroll: true });
   if(erfolg){ ton("jingle"); starteKonfetti(); }
   ansage(text);
 }
@@ -3824,6 +3835,11 @@ function minispielSchliessen(){
   if(ms){ const war = ms; ms = null; war.laeuft = false; clearInterval(war.uhr); if(!war.ende){ try { if(typeof war.stopp === "function") war.stopp(); } catch(e){} } }
   stopKonfetti(); $("msBuehne").replaceChildren();
 }
+/* ab v1.2.8: Zwei-Finger-Zoom nur auf dem Minispiel-Bildschirm sperren (dort wird schnell gewischt und getippt).
+   In den Aufgaben bleibt Zoomen erlaubt (wichtig bei Sehschwäche). iPad/iPhone: gesture-Ereignisse; andere: zwei Finger. */
+const imMinispiel = () => $("minispiel").classList.contains("aktiv");
+["gesturestart", "gesturechange", "gestureend"].forEach(t => document.addEventListener(t, e => { if(imMinispiel()) e.preventDefault(); }, { passive: false }));
+document.addEventListener("touchmove", e => { if(imMinispiel() && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 $("btnMinispiel").onclick = minispielOeffnen;
 $("btnMsLos").onclick = minispielLos;
 $("btnMsNein").onclick = () => { minispielSchliessen(); zusatzVerlassen(); };
