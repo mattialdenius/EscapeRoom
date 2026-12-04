@@ -2,7 +2,7 @@
 <!--
   =====================================================================
   GRAMMATIK-ESCAPE-ROOM ENGLISCH  ·  Realschule BW, Klassen 5–10
-  Version 1.2.8
+  Version 1.2.9-a
   ---------------------------------------------------------------------
   AUFBAU (ab v0.5)
     index.html            → Technik und Aussehen (hier nichts ändern)
@@ -11,6 +11,9 @@
     daten/klasse-vorlage.js → leere Vorlage mit Erklärungen für neue Klassen
   ---------------------------------------------------------------------
   ÄNDERUNGSLISTE
+  v1.2.9-a (04.12.2026)  – Test: Impressum und Datenschutzerklärung
+    - Links „Impressum“ und „Datenschutz“ in der Fußzeile; Texte öffnen sich als Fenster über dem Spiel (Uhr hält an).
+    - Fußzeile: „Das Spiel speichert keine Daten.“ (genauer als vorher, weil der Hoster IP-Adressen protokolliert).
   v1.2.8 (04.12.2026)  – live geschaltet am 04.12.2026
     - Inhalt wie 1.2.8-a: Zoom und Minispiel-Bedienung.
   v1.2.8-a (04.12.2026)  – live geschaltet am 04.12.2026 (als 1.2.8): Zoom und Minispiel-Bedienung
@@ -336,7 +339,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Grammatik-Escape-Room Englisch – v1.2.8</title>
+<title>Grammatik-Escape-Room Englisch – v1.2.9-a</title>
 <link rel="icon" type="image/png" sizes="32x32" href="bild/logo-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="bild/logo-64.png">
 <link rel="apple-touch-icon" href="bild/logo-180.png">
@@ -556,6 +559,14 @@
   .zwilling{display:inline-block;margin:0 0 .6rem;padding:.25rem .7rem;background:#fff3cd;border:2px solid #000;border-radius:999px;font-size:1rem;font-weight:700}
   .dialog{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(5,11,28,.85)}
   .dialog[hidden]{display:none}
+  /* ab v1.2.9: Impressum und Datenschutz */
+  .fuss-link{background:none;border:0;padding:.2rem .1rem;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;box-shadow:none;min-height:0;min-width:0}
+  .fuss-link:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+  .dialog-karte.rechtskarte{max-width:680px;width:100%;max-height:86vh;overflow:auto;text-align:left;-webkit-overflow-scrolling:touch}
+  .rechtskarte h2{margin-top:0}
+  .rechtskarte h3{font-size:1.05rem;margin:1.1rem 0 .3rem}
+  .rechtskarte p{margin:.3rem 0 .6rem;line-height:1.45}
+  .rechtskarte .knopfreihe{position:sticky;bottom:-1.3rem;background:#fff;padding:.6rem 0 .2rem;margin-top:1rem}
   .dialog-karte{max-width:480px;background:#fff;border:4px solid #000;border-radius:18px;padding:1.3rem;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.45)}
   .vok{border-bottom:3px dotted var(--blau);cursor:help;position:relative}
   .vok.offen::after{content:attr(data-de);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#14213d;color:#fff;
@@ -766,7 +777,7 @@
     <div class="knopfreihe"><button class="gruen" data-aktion="nochmal" data-ui="neuerVersuch">Neuer Versuch</button><button class="zweit" data-aktion="start" data-ui="zumStart">Zum Startmenü</button></div>
   </section>
 </main>
-<footer><img class="logo-fuss" src="bild/logo-32.png" alt="" width="18" height="18"> Grammar Escape Room <span data-ui="fach">Englisch</span> · <span data-ui="von">von</span> M. Aldenius · <b>Version 1.2.8</b> · <span data-ui="datenschutz">Es werden keine Daten gespeichert oder übertragen.</span></footer>
+<footer><img class="logo-fuss" src="bild/logo-32.png" alt="" width="18" height="18"> Grammar Escape Room <span data-ui="fach">Englisch</span> · <span data-ui="von">von</span> M. Aldenius · <b>Version 1.2.9-a</b> · <span data-ui="datenschutz">Es werden keine Daten gespeichert oder übertragen.</span> · <button type="button" class="fuss-link" id="btnImpressum" data-ui="impressum">Impressum</button> · <button type="button" class="fuss-link" id="btnDatenschutz" data-ui="datenschutzLink">Datenschutz</button></footer>
 <canvas id="konfetti" aria-hidden="true"></canvas>
 <!-- Sicherheitsabfrage „Mission beenden“ -->
 <div id="dialog" class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitel" hidden>
@@ -777,6 +788,44 @@
     <div class="knopfreihe"><button id="btnDialogNein" class="gruen" data-ui="dialogNein">Nein, weiterspielen</button><button id="btnDialogJa" class="zweit" data-ui="dialogJa">Ja, beenden</button></div>
   </div>
 </div>
+<!-- Impressum und Datenschutz (ab v1.2.9) – Texte bewusst auf Deutsch, auch in der englischen Oberfläche -->
+<div id="rechtstext" class="dialog" role="dialog" aria-modal="true" aria-labelledby="rtTitel" hidden>
+  <div class="dialog-karte rechtskarte" tabindex="-1" lang="de">
+    <div id="rtInhalt"></div>
+    <div class="knopfreihe"><button id="btnRtZu" class="gruen" data-ui="rtSchliessen">Schließen</button></div>
+  </div>
+</div>
+<template id="tplImpressum">
+      <h2 id="rtTitel">Impressum</h2>
+      <h3>Angaben gemäß § 18 Abs. 1 Medienstaatsvertrag (MStV)</h3>
+      <p>Matti Aldenius<br>Straßburger Str. 16<br>72250 Freudenstadt<br>Deutschland</p>
+      <h3>Kontakt</h3>
+      <p>E-Mail: <a href="mailto:matti.aldenius@gmail.com">matti.aldenius@gmail.com</a></p>
+      <h3>Hinweis</h3>
+      <p>Grammar Escape Room ist ein privates, nicht kommerzielles Lernangebot von Matti Aldenius. Es ist kein Angebot einer Schule, eines Schulträgers, eines Schulbuchverlags oder des Landes Baden-Württemberg und steht mit keinem Lehrwerk in Verbindung.</p>
+      <h3>Haftung für Inhalte</h3>
+      <p>Die Inhalte wurden mit großer Sorgfalt erstellt und geprüft. Für Richtigkeit, Vollständigkeit und Aktualität kann ich trotzdem keine Gewähr übernehmen. Hinweise auf Fehler nehme ich gern per E-Mail entgegen.</p>
+      <h3>Urheberrecht</h3>
+      <p>Aufgaben, Texte, Geschichten und Gestaltung wurden von mir mithilfe von KI-Werkzeugen erstellt und bearbeitet. Die Nutzung im Unterricht ist ausdrücklich erlaubt. Eine Veränderung, Veröffentlichung an anderer Stelle oder kommerzielle Nutzung ist nur mit meiner Zustimmung erlaubt.</p>
+</template>
+<template id="tplDatenschutz">
+      <h2 id="rtTitel">Datenschutzerklärung</h2>
+      <h3>1. Verantwortlicher</h3>
+      <p>Verantwortlich für diese Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist: Matti Aldenius, Straßburger Str. 16, 72250 Freudenstadt, E-Mail: <a href="mailto:matti.aldenius@gmail.com">matti.aldenius@gmail.com</a>.</p>
+      <h3>2. Das Spiel selbst speichert keine Daten</h3>
+      <p>Grammar Escape Room läuft vollständig im Browser. Es gibt kein Konto, keine Anmeldung und keine Eingabe von Namen. Das Spiel setzt keine Cookies, nutzt keinen lokalen Speicher des Browsers und keine Analyse- oder Werbedienste. Es lädt keine Inhalte von fremden Servern, zum Beispiel keine Schriftarten oder Videos. Antworten, Punkte und Fortschritt gelten nur für die laufende Runde und sind nach dem Schließen oder Neuladen der Seite weg. Nichts davon wird an mich oder Dritte übertragen.</p>
+      <h3>3. Hosting bei GitHub Pages</h3>
+      <p>Die Website wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten. Dazu gehören die IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Datei sowie Browser und Betriebssystem. Laut GitHub wird die IP-Adresse der Besucher von GitHub-Pages-Seiten aus Sicherheitsgründen protokolliert und gespeichert. Ich selbst habe keinen Zugriff auf diese Daten und werte sie nicht aus.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, das Spiel sicher und zuverlässig im Internet bereitzustellen.</p>
+      <p>Dabei können Daten in die USA übertragen werden. Die Übertragung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit GitHub danach zertifiziert ist, sonst auf Standardvertragsklauseln (Art. 46 DSGVO). Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutzerklärung</a>.</p>
+      <h3>4. Kontakt per E-Mail</h3>
+      <p>Wenn du mir eine E-Mail schreibst, verarbeite ich deine Adresse und deine Nachricht nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche die E-Mail, wenn die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+      <h3>5. Deine Rechte</h3>
+      <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen die Verarbeitung (Art. 21). Da ich selbst keine Daten aus dem Spiel erhalte, wende dich zu den Verbindungsdaten am besten direkt an GitHub.</p>
+      <h3>6. Beschwerderecht</h3>
+      <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig für mich ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (<a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener noreferrer">baden-wuerttemberg.datenschutz.de</a>).</p>
+      <p><b>Stand:</b> 04.12.2026</p>
+</template>
 <noscript><p style="margin:1rem;padding:1rem;background:#fff">Dieses Spiel braucht JavaScript. Bitte JavaScript im Browser aktivieren.</p></noscript>
 
 <script>
@@ -792,7 +841,7 @@ window.zeigeFehler = function(titel, zeilen){
   zeilen.forEach(z => { const li = document.createElement("li"); li.textContent = z; li.style.marginBottom = ".5rem"; ul.appendChild(li); });
   k.append(h, ul); d.appendChild(k); document.body.appendChild(d);
 };
-const APP_VERSION = "1.2.8";   // bei jeder neuen Version mit ändern (auch unten bei daten/allgemein.js?v=…, im <title> und in der Fußzeile)
+const APP_VERSION = "1.2.9-a";   // bei jeder neuen Version mit ändern (auch unten bei daten/allgemein.js?v=…, im <title> und in der Fußzeile)
 window.addEventListener("error", function(e){
   if(e.message === "Script error." && !e.filename) return;   // ohne Details (am PC ohne Internet): das Laden meldet den Fehler selbst genauer
   const datei = String(e.filename || "").match(/daten\/[^?#]+/);
@@ -806,7 +855,7 @@ window.addEventListener("error", function(e){
 </script>
 
 <!-- Einstellungen und Klassenliste (das „?v=…“ bei jeder neuen Version anpassen) -->
-<script src="daten/allgemein.js?v=1.2.8"></script>
+<script src="daten/allgemein.js?v=1.2.9-a"></script>
 
 <script>
 /* #####################################################################
@@ -3000,7 +3049,7 @@ const UI_TEXTE = {
         komma: ",",
         // Dialog und Fußzeile
         beenden: "Mission beenden", dialogTitel: "Mission wirklich beenden?", dialogText: "Euer Fortschritt in dieser Runde geht verloren. Eure Auswahl im Startmenü bleibt erhalten.",
-        dialogNein: "Nein, weiterspielen", dialogJa: "Ja, beenden", datenschutz: "Es werden keine Daten gespeichert oder übertragen.", restzeit: "Restzeit",
+        dialogNein: "Nein, weiterspielen", dialogJa: "Ja, beenden", datenschutz: "Das Spiel speichert keine Daten.", impressum: "Impressum", datenschutzLink: "Datenschutz", rtSchliessen: "Schließen", restzeit: "Restzeit",
         fach: "Englisch", von: "von", prototyp: "(Prototyp)", aufDeutsch: ", auf Deutsch: ", tonEin: "Ton einschalten", tonAus: "Ton ausschalten", tonIstAn: "Ton ist an.", tonIstAus: "Ton ist aus.", testmodus: "🧪 Testmodus: {c} öffnet sofort", testmodusNur: "🧪 Testmodus: Vor dem Ende öffnet nur {c}." },
   en: { minispiel: "🎁 Play a mini-game!", zurUebersicht: "Back to overview", raumZurueck: "← Back to overview", zurKarte: "🗺️ Back to the map",
         los: "▶ Go!", nein: "No, thanks", weiter: "Next", ziel: "Goal: {z} in {s} seconds.", geschafft: "⭐ Done! ",
@@ -3044,7 +3093,7 @@ const UI_TEXTE = {
         rausgeworfen: "💥 {g} You're thrown out … One of the digits {k} is correct.", rausgeworfenAnsage: "{g} One of the digits {k} is correct.", duHast: "{n}. You have {s} seconds. ",
         komma: ".",
         beenden: "Quit the mission", dialogTitel: "Do you really want to quit?", dialogText: "Your progress in this round will be lost. Your choices in the start menu stay.",
-        dialogNein: "No, keep playing", dialogJa: "Yes, quit", datenschutz: "No data is stored or sent.", restzeit: "Time left",
+        dialogNein: "No, keep playing", dialogJa: "Yes, quit", datenschutz: "The game stores no data.", impressum: "Imprint", datenschutzLink: "Privacy", rtSchliessen: "Close", restzeit: "Time left",
         fach: "English", von: "by", prototyp: "(prototype)", aufDeutsch: ", in German: ", tonEin: "Sound on", tonAus: "Sound off", tonIstAn: "Sound is on.", tonIstAus: "Sound is off.", testmodus: "🧪 Test mode: {c} opens at once", testmodusNur: "🧪 Test mode: before the end only {c} opens." }
 };
 const sprache = () => { const w = welt(); return w && w.sprache === "en" ? "en" : "de"; };
@@ -3662,6 +3711,22 @@ let dialogPause = false;
 function dialogZu(){ $("dialog").hidden = true; if(dialogPause) countdownWeiter(); dialogPause = false; $("btnBeenden").focus(); }
 $("btnBeenden").onclick = () => { dialogPause = !!zaehler; countdownPause(); $("dialog").hidden = false; $("btnDialogNein").focus(); };
 $("btnDialogNein").onclick = dialogZu;
+/* ab v1.2.9: Impressum und Datenschutz als Fenster über dem Spiel (laufende Runde bleibt erhalten, Uhr hält an) */
+let rtPause = false, rtVorher = null;
+function rechtstextAuf(id){
+  rtVorher = document.activeElement; rtPause = !!zaehler; countdownPause();
+  $("rtInhalt").replaceChildren($(id).content.cloneNode(true));
+  $("rechtstext").hidden = false; const k = $("rechtstext").querySelector(".rechtskarte"); k.scrollTop = 0; k.focus();
+}
+function rechtstextZu(){
+  $("rechtstext").hidden = true; if(rtPause) countdownWeiter(); rtPause = false;
+  if(rtVorher && rtVorher.focus) try { rtVorher.focus({ preventScroll: true }); } catch(e){}
+}
+$("btnImpressum").onclick = () => rechtstextAuf("tplImpressum");
+$("btnDatenschutz").onclick = () => rechtstextAuf("tplDatenschutz");
+$("btnRtZu").onclick = rechtstextZu;
+$("rechtstext").addEventListener("click", e => { if(e.target === $("rechtstext")) rechtstextZu(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("rechtstext").hidden) rechtstextZu(); });
 $("btnDialogJa").onclick = () => { $("dialog").hidden = true; dialogPause = false; zusatzAbbrechen(); minispielSchliessen(); countdownStop(); stopKonfetti(); schritt = 0; setupZeigen(); zeige("setup"); };
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("dialog").hidden) dialogZu(); });
 
